@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 720" role="img" aria-labelledby="landing-lens-title landing-lens-desc">
+  <title id="landing-lens-title">Editorial diagram of a transfer read through an unmarked lens</title>
+  <desc id="landing-lens-desc">A pitch diagram with a player path, a valuation mark and a note on tactical fit.</desc>
+  <rect width="920" height="720" fill="#F7F7F5"/>
+  <rect x="36" y="36" width="848" height="648" fill="none" stroke="#101010" stroke-width="2"/>
+  <rect x="36" y="36" width="848" height="92" fill="#101010"/>
+  <text x="60" y="94" fill="#F7F7F5" font-family="Arial Narrow, sans-serif" font-size="28" letter-spacing="4">UNMARKED LENS</text>
+  <text x="700" y="94" fill="#1000F5" font-family="Arial Narrow, sans-serif" font-size="28">01</text>
+  <rect x="88" y="176" width="430" height="430" fill="none" stroke="#101010" stroke-width="1.5"/>
+  <line x1="303" y1="176" x2="303" y2="606" stroke="#101010" stroke-width="1.5"/>
+  <circle cx="303" cy="391" r="62" fill="none" stroke="#101010" stroke-width="1.5"/>
+  <rect x="88" y="292" width="78" height="198" fill="none" stroke="#101010" stroke-width="1.5"/>
+  <rect x="440" y="292" width="78" height="198" fill="none" stroke="#101010" stroke-width="1.5"/>
+  <path d="M150 520 C210 470 248 430 292 392 C340 350 392 318 468 286" fill="none" stroke="#1000F5" stroke-width="6"/>
+  <circle cx="150" cy="520" r="10" fill="#101010"/>
+  <circle cx="292" cy="392" r="10" fill="#1000F5"/>
+  <circle cx="468" cy="286" r="10" fill="#101010"/>
+  <text x="560" y="230" fill="#101010" font-family="Arial Narrow, sans-serif" font-size="22" letter-spacing="2">JOURNEY</text>
+  <text x="560" y="286" fill="#1000F5" font-family="Arial Narrow, sans-serif" font-size="72" font-weight="700">€</text>
+  <text x="620" y="286" fill="#101010" font-family="Arial Narrow, sans-serif" font-size="72" font-weight="700">—</text>
+  <text x="560" y="340" fill="#3F3F46" font-family="Arial Narrow, sans-serif" font-size="20">valuation, not the headline</text>
+  <line x1="560" y1="372" x2="840" y2="372" stroke="#101010" stroke-width="1"/>
+  <text x="560" y="418" fill="#101010" font-family="Arial Narrow, sans-serif" font-size="22" letter-spacing="2">TACTICAL FIT</text>
+  <text x="560" y="458" fill="#101010" font-family="Georgia, serif" font-size="22">The useful question is</text>
+  <text x="560" y="490" fill="#101010" font-family="Georgia, serif" font-size="22">which teammate gains room.</text>
+  <text x="560" y="560" fill="#3F3F46" font-family="Arial Narrow, sans-serif" font-size="18">Original editorial graphic · not a match report</text>
+</svg>
