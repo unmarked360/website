@@ -1,13 +1,22 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale } from "@/components/i18n/locale-provider";
 import { BackToTop } from "@/components/layout/back-to-top";
-import { COPYRIGHT } from "@/lib/site";
+import { localizedPath } from "@/lib/i18n/config";
 
 export function Footer() {
+  const { locale, dict } = useLocale();
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <Link href="/" className="footer-brand" aria-label="UNMARKED home">
+        <Link
+          href={localizedPath(locale, "/")}
+          className="footer-brand"
+          aria-label={dict.nav.homeLabel}
+        >
           <Image
             className="footer-logo"
             src="/brand/unmarked-wordmark-white.svg"
@@ -17,13 +26,13 @@ export function Footer() {
             unoptimized
           />
         </Link>
-        <nav className="footer-legal" aria-label="Legal">
-          <Link href="/terms">Terms</Link>
-          <Link href="/privacy">Privacy Policy</Link>
+        <nav className="footer-legal" aria-label={dict.footer.legal}>
+          <Link href={localizedPath(locale, "/terms")}>{dict.footer.terms}</Link>
+          <Link href={localizedPath(locale, "/privacy")}>{dict.footer.privacy}</Link>
         </nav>
         <BackToTop />
       </div>
-      <p className="footer-copyright">{COPYRIGHT}</p>
+      <p className="footer-copyright">{dict.footer.copyright}</p>
     </footer>
   );
 }

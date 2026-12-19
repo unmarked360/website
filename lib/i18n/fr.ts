@@ -3,6 +3,13 @@ import type { Dictionary } from "@/lib/i18n/en";
 export const fr: Dictionary = {
   skip: "Aller au contenu",
   language: "Langue",
+  languageSuggest: {
+    title: "Français",
+    browser: "La langue de votre navigateur semble être le français.",
+    saved: "Vous aviez choisi le français.",
+    switch: "Passer en français",
+    stay: "Rester en anglais",
+  },
   nav: {
     home: "Accueil",
     about: "À propos",
@@ -139,7 +146,7 @@ export const fr: Dictionary = {
       },
       {
         strong: "Cookies et données similaires.",
-        text: "Nous enregistrons sur votre appareil le choix de consentement aux cookies. Si vous choisissez « Accepter tous les cookies », nous pouvons charger une mesure d’audience respectueuse de la vie privée.",
+        text: "Nous enregistrons sur votre appareil le choix de consentement aux cookies et, lorsque vous choisissez une langue, ce choix de langue. Si vous choisissez « Accepter tous les cookies », nous pouvons charger une mesure d’audience respectueuse de la vie privée.",
       },
       {
         strong: "Informations d’application, si vous utilisez une application associée.",
@@ -151,7 +158,7 @@ export const fr: Dictionary = {
     useTitle: "3. Comment nous utilisons les informations",
     useItems: [
       "Pour fournir, maintenir et sécuriser le site et toute application",
-      "Pour mémoriser que vous avez accepté les cookies",
+      "Pour mémoriser que vous avez accepté les cookies et la langue choisie",
       "Pour comprendre, de façon agrégée, quelles pages sont visitées",
       "Pour répondre aux demandes",
       "Pour respecter la loi et protéger nos droits",
@@ -166,7 +173,7 @@ export const fr: Dictionary = {
     cookiesItems: [
       {
         strong: "Cookies nécessaires et stockage local",
-        text: "pour mémoriser que vous avez accepté les cookies, afin de ne plus vous le redemander.",
+        text: "pour mémoriser que vous avez accepté les cookies, et pour mémoriser une langue choisie, afin de ne plus vous le redemander.",
       },
       {
         strong: "Cookies ou balises de mesure",
@@ -204,7 +211,7 @@ export const fr: Dictionary = {
       "Nous utilisons des mesures techniques et organisationnelles raisonnables pour protéger les informations. Aucun site, application ou transmission n’est totalement sûr.",
     thirdTitle: "12. Services tiers",
     third:
-      "Notre site peut renvoyer vers Instagram, Facebook, TikTok et X, tous sous @unmarked360. Ces services sont exploités par d’autres sociétés.",
+      "Notre site peut renvoyer vers Instagram, Facebook et TikTok sous @unmarked360, et vers X sous @unmarkedfc. Ces services sont exploités par d’autres sociétés.",
     changesTitle: "13. Modifications",
     changes:
       "Nous pouvons mettre à jour cette politique. La date de « Dernière mise à jour » changera alors. Continuer à utiliser le service après une mise à jour signifie que vous avez lu la politique révisée.",

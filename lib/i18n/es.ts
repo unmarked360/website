@@ -3,6 +3,13 @@ import type { Dictionary } from "@/lib/i18n/en";
 export const es: Dictionary = {
   skip: "Saltar al contenido",
   language: "Idioma",
+  languageSuggest: {
+    title: "Español",
+    browser: "El idioma de tu navegador parece ser el español.",
+    saved: "Antes elegiste el español.",
+    switch: "Cambiar a español",
+    stay: "Seguir en inglés",
+  },
   nav: {
     home: "Inicio",
     about: "Acerca de",
@@ -139,7 +146,7 @@ export const es: Dictionary = {
       },
       {
         strong: "Cookies y datos similares.",
-        text: "Guardamos en tu dispositivo la elección de consentimiento de cookies. Si eliges “Aceptar todas las cookies”, podemos cargar analítica de visitas que preserve la privacidad.",
+        text: "Guardamos en tu dispositivo la elección de consentimiento de cookies y, cuando eliges un idioma, esa elección de idioma. Si eliges “Aceptar todas las cookies”, podemos cargar analítica de visitas que preserve la privacidad.",
       },
       {
         strong: "Información de la app, si usas una aplicación complementaria.",
@@ -151,7 +158,7 @@ export const es: Dictionary = {
     useTitle: "3. Cómo usamos la información",
     useItems: [
       "Para ofrecer, mantener y proteger el sitio y cualquier app",
-      "Para recordar que aceptaste las cookies",
+      "Para recordar que aceptaste las cookies y el idioma elegido",
       "Para entender, de forma agregada, qué páginas se visitan",
       "Para responder consultas",
       "Para cumplir la ley y proteger nuestros derechos",
@@ -166,7 +173,7 @@ export const es: Dictionary = {
     cookiesItems: [
       {
         strong: "Cookies necesarias y almacenamiento local",
-        text: "para recordar que aceptaste las cookies, de modo que no volvamos a preguntar.",
+        text: "para recordar que aceptaste las cookies, y para recordar un idioma elegido, de modo que no volvamos a preguntar.",
       },
       {
         strong: "Cookies o balizas analíticas",
@@ -204,7 +211,7 @@ export const es: Dictionary = {
       "Usamos medidas técnicas y organizativas razonables para proteger la información. Ningún sitio, app o transmisión es completamente seguro.",
     thirdTitle: "12. Servicios de terceros",
     third:
-      "Nuestro sitio puede enlazar a Instagram, Facebook, TikTok y X, todos en @unmarked360. Esos servicios los operan otras empresas.",
+      "Nuestro sitio puede enlazar a Instagram, Facebook y TikTok en @unmarked360, y a X en @unmarkedfc. Esos servicios los operan otras empresas.",
     changesTitle: "13. Cambios",
     changes:
       "Podemos actualizar esta política. La fecha de “Última actualización” cambiará cuando lo hagamos. Seguir usando el servicio después de un cambio significa que has leído la política revisada.",

@@ -3,6 +3,13 @@ import type { Dictionary } from "@/lib/i18n/en";
 export const de: Dictionary = {
   skip: "Zum Inhalt springen",
   language: "Sprache",
+  languageSuggest: {
+    title: "Deutsch",
+    browser: "Ihre Browsersprache scheint Deutsch zu sein.",
+    saved: "Sie haben zuvor Deutsch gewählt.",
+    switch: "Zu Deutsch wechseln",
+    stay: "Bei Englisch bleiben",
+  },
   nav: {
     home: "Start",
     about: "Über uns",
@@ -139,7 +146,7 @@ export const de: Dictionary = {
       },
       {
         strong: "Cookie- und ähnliche Daten.",
-        text: "Wir speichern Ihre Cookie-Einwilligung auf Ihrem Gerät. Wenn Sie „Alle Cookies akzeptieren“ wählen, können wir datenschutzschonende Seitenaufruf-Analysen laden.",
+        text: "Wir speichern Ihre Cookie-Einwilligung und, wenn Sie eine Sprache wählen, diese Sprachwahl auf Ihrem Gerät. Wenn Sie „Alle Cookies akzeptieren“ wählen, können wir datenschutzschonende Seitenaufruf-Analysen laden.",
       },
       {
         strong: "App-Informationen, wenn Sie eine zugehörige App nutzen.",
@@ -151,7 +158,7 @@ export const de: Dictionary = {
     useTitle: "3. Wie wir Informationen nutzen",
     useItems: [
       "Um die Website und jede App bereitzustellen, zu betreiben und zu sichern",
-      "Um zu merken, dass Sie Cookies akzeptiert haben",
+      "Um zu merken, dass Sie Cookies akzeptiert haben und welche Sprache Sie gewählt haben",
       "Um zusammengefasst zu verstehen, welche Seiten besucht werden",
       "Um Anfragen zu beantworten",
       "Um dem Gesetz zu folgen und unsere Rechte zu schützen",
@@ -166,7 +173,7 @@ export const de: Dictionary = {
     cookiesItems: [
       {
         strong: "Notwendige Cookies und lokalen Speicher",
-        text: "um zu merken, dass Sie Cookies akzeptiert haben, damit wir nicht erneut fragen.",
+        text: "um zu merken, dass Sie Cookies akzeptiert haben, und um eine gewählte Sprache zu merken, damit wir nicht erneut fragen.",
       },
       {
         strong: "Analyse-Cookies oder Beacons",
@@ -204,7 +211,7 @@ export const de: Dictionary = {
       "Wir nutzen angemessene technische und organisatorische Maßnahmen zum Schutz der Informationen. Keine Website, App oder Übertragung ist vollständig sicher.",
     thirdTitle: "12. Dienste Dritter",
     third:
-      "Unsere Seite kann auf Instagram, Facebook, TikTok und X verlinken, jeweils unter @unmarked360. Diese Dienste werden von anderen Unternehmen betrieben.",
+      "Unsere Seite kann auf Instagram, Facebook und TikTok unter @unmarked360 verlinken, und auf X unter @unmarkedfc. Diese Dienste werden von anderen Unternehmen betrieben.",
     changesTitle: "13. Änderungen",
     changes:
       "Wir können diese Erklärung aktualisieren. Das Datum „Zuletzt aktualisiert“ ändert sich dann. Die weitere Nutzung des Dienstes nach einer Aktualisierung bedeutet, dass Sie die überarbeitete Erklärung gelesen haben.",

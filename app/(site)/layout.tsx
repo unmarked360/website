@@ -1,29 +1,15 @@
 import type { Metadata } from "next";
-import { Analytics } from "@/components/analytics/analytics";
-import { CookieBanner } from "@/components/consent/cookie-banner";
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
-import { SkipLink } from "@/components/layout/skip-link";
-import { MotionRoot } from "@/components/motion/motion-root";
-import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { PHILOSOPHY } from "@/lib/site";
+import { SiteChrome } from "@/components/layout/site-chrome";
+import { getRequestDictionary } from "@/lib/i18n/request";
 
-export const metadata: Metadata = {
-  description: PHILOSOPHY,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getRequestDictionary();
+  return {
+    description: dict.hero.philosophy,
+    robots: { index: false, follow: false },
+  };
+}
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <MotionRoot>
-      <SmoothScroll>
-        <SkipLink />
-        <Header />
-        <div id="content">{children}</div>
-        <Footer />
-        <CookieBanner />
-        <Analytics />
-      </SmoothScroll>
-    </MotionRoot>
-  );
+  return <SiteChrome>{children}</SiteChrome>;
 }

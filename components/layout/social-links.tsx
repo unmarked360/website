@@ -1,4 +1,4 @@
-import { HANDLE, SOCIALS } from "@/lib/site";
+import { SOCIALS } from "@/lib/site";
 
 function InstagramIcon() {
   return (
@@ -91,7 +91,7 @@ export function SocialLinks({
               href={item.href}
               rel="noreferrer"
               target="_blank"
-              aria-label={`${item.label} ${HANDLE}`}
+              aria-label={`${item.label} ${item.handle}`}
             >
               <Icon />
             </a>

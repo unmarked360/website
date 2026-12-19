@@ -1,6 +1,13 @@
 export const en = {
   skip: "Skip to content",
   language: "Language",
+  languageSuggest: {
+    title: "English",
+    browser: "Your browser language looks like English.",
+    saved: "You previously chose English.",
+    switch: "Switch to English",
+    stay: "Keep English",
+  },
   nav: {
     home: "Home",
     about: "About",
@@ -137,7 +144,7 @@ export const en = {
       },
       {
         strong: "Cookie and similar data.",
-        text: "We store a cookie-consent choice on your device. If you choose “Accept all cookies”, we may load privacy-preserving page-view analytics.",
+        text: "We store a cookie-consent choice and, when you pick a language, that language choice on your device. If you choose “Accept all cookies”, we may load privacy-preserving page-view analytics.",
       },
       {
         strong: "App information, if you use a companion app.",
@@ -149,7 +156,7 @@ export const en = {
     useTitle: "3. How we use information",
     useItems: [
       "To provide, maintain and secure the website and any app",
-      "To remember that you accepted cookies",
+      "To remember that you accepted cookies and which language you chose",
       "To understand, in aggregate, which pages are visited",
       "To reply to inquiries",
       "To comply with law and protect our rights",
@@ -164,7 +171,7 @@ export const en = {
     cookiesItems: [
       {
         strong: "Necessary cookies and local storage",
-        text: "to remember that you accepted cookies, so we do not ask again.",
+        text: "to remember that you accepted cookies, and to remember a language you chose, so we do not ask again.",
       },
       {
         strong: "Analytics cookies or beacons",
@@ -203,7 +210,7 @@ export const en = {
       "We use reasonable technical and organisational measures to protect information. No website, app or transmission is completely secure.",
     thirdTitle: "12. Third-party services",
     third:
-      "Our site may link to Instagram, Facebook, TikTok and X, all at @unmarked360. Those services are operated by other companies.",
+      "Our site may link to Instagram, Facebook and TikTok at @unmarked360, and to X at @unmarkedfc. Those services are operated by other companies.",
     changesTitle: "13. Changes",
     changes:
       "We may update this policy. The “Last updated” date will change when we do. Continued use of the service after an update means you have read the revised policy.",

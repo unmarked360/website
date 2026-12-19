@@ -5,17 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { useLocale } from "@/components/i18n/locale-provider";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { SocialLinks } from "@/components/layout/social-links";
+import { isHomePath, localizedPath, stripLocalePrefix } from "@/lib/i18n/config";
 
-const NAV_LINKS = [
-  { id: "home", href: "/", label: "Home" },
-  { id: "about", href: "/#about", label: "About" },
-  { id: "contact", href: "/#contact", label: "Contact" },
-  { id: "credits", href: "/credits", label: "Credits" },
-] as const;
-
-type NavId = (typeof NAV_LINKS)[number]["id"];
+type NavId = "home" | "about" | "contact" | "credits";
 
 function scrollHome(lenis: ReturnType<typeof useLenis>) {
   if (lenis) {
@@ -27,6 +23,7 @@ function scrollHome(lenis: ReturnType<typeof useLenis>) {
 
 export function Header() {
   const pathname = usePathname();
+  const { locale, dict } = useLocale();
   const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<NavId | null>(null);
@@ -34,17 +31,27 @@ export function Header() {
   const [resizeTick, setResizeTick] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Partial<Record<NavId, HTMLAnchorElement | null>>>({});
+  const homePath = localizedPath(locale, "/");
+  const creditsPath = localizedPath(locale, "/credits");
+  const path = stripLocalePrefix(pathname);
+
+  const navLinks = [
+    { id: "home" as const, href: homePath, label: dict.nav.home },
+    { id: "about" as const, href: localizedPath(locale, "/#about"), label: dict.nav.about },
+    { id: "contact" as const, href: localizedPath(locale, "/#contact"), label: dict.nav.contact },
+    { id: "credits" as const, href: creditsPath, label: dict.nav.credits },
+  ];
 
   useEffect(() => {
     function update() {
       setScrolled(window.scrollY > 24);
 
-      if (pathname === "/credits") {
+      if (path === "/credits") {
         setActive("credits");
         return;
       }
 
-      if (pathname !== "/") {
+      if (path !== "/") {
         setActive(null);
         return;
       }
@@ -77,7 +84,7 @@ export function Header() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", onResize);
     };
-  }, [pathname]);
+  }, [path]);
 
   useLayoutEffect(() => {
     const list = listRef.current;
@@ -95,17 +102,17 @@ export function Header() {
   }, [active, pathname, resizeTick, scrolled]);
 
   function onBrandClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (pathname !== "/") return;
+    if (!isHomePath(pathname)) return;
     event.preventDefault();
     scrollHome(lenis);
-    history.replaceState(null, "", "/");
+    history.replaceState(null, "", homePath);
   }
 
   function onHomeClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (pathname !== "/") return;
+    if (!isHomePath(pathname)) return;
     event.preventDefault();
     scrollHome(lenis);
-    history.replaceState(null, "", "/");
+    history.replaceState(null, "", homePath);
   }
 
   return (
@@ -115,9 +122,9 @@ export function Header() {
     >
       <div className="header-inner">
         <Link
-          href="/"
+          href={homePath}
           className="masthead"
-          aria-label={pathname === "/" ? "Go to top" : "UNMARKED home"}
+          aria-label={isHomePath(pathname) ? dict.nav.goTop : dict.nav.homeLabel}
           onClick={onBrandClick}
         >
           <span className="masthead-mark">
@@ -140,7 +147,7 @@ export function Header() {
           />
         </Link>
 
-        <nav className="site-nav" aria-label="Primary">
+        <nav className="site-nav" aria-label={dict.nav.primary}>
           <div className="site-nav-pill" ref={listRef}>
             <span
               className="site-nav-indicator"
@@ -150,7 +157,7 @@ export function Header() {
                 width: indicator.width,
               }}
             />
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.id}
                 href={link.href}
@@ -168,6 +175,7 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
+          <LanguageSwitcher />
           <SocialLinks variant="nav" />
         </div>
 

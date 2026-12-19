@@ -12,6 +12,8 @@ const LATER_ROUTES = [
   "/author/:slug",
 ];
 
+const LOCALE_PREFIX = "fr|pt|it|es|de|tr|ru";
+
 const nextConfig: NextConfig = {
   cacheComponents: false,
   images: {
@@ -23,11 +25,18 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return LATER_ROUTES.map((source) => ({
-      source,
-      destination: "/",
-      permanent: false,
-    }));
+    return [
+      ...LATER_ROUTES.map((source) => ({
+        source,
+        destination: "/",
+        permanent: false,
+      })),
+      ...LATER_ROUTES.map((source) => ({
+        source: `/:lang(${LOCALE_PREFIX})${source}`,
+        destination: "/:lang",
+        permanent: false,
+      })),
+    ];
   },
 };
 

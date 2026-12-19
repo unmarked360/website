@@ -2,15 +2,17 @@
 
 import Image from "next/image";
 import { useLenis } from "lenis/react";
+import { useLocale } from "@/components/i18n/locale-provider";
 
 export function BackToTop() {
   const lenis = useLenis();
+  const { dict } = useLocale();
 
   return (
     <button
       type="button"
       className="back-to-top"
-      aria-label="Back to top"
+      aria-label={dict.footer.backToTop}
       onClick={() => {
         if (lenis) {
           lenis.scrollTo(0);
@@ -29,7 +31,7 @@ export function BackToTop() {
         height={44}
         unoptimized
       />
-      <span>Back to top</span>
+      <span>{dict.footer.backToTop}</span>
     </button>
   );
 }

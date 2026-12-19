@@ -5,14 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { useLocale } from "@/components/i18n/locale-provider";
 import { SocialLinks } from "@/components/layout/social-links";
-
-const LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
-  { href: "/credits", label: "Credits" },
-] as const;
+import { isHomePath, localizedPath, stripLocalePrefix } from "@/lib/i18n/config";
 
 export function MobileMenu() {
   const pathname = usePathname();
@@ -21,11 +17,22 @@ export function MobileMenu() {
 
 function MobileMenuPanel() {
   const pathname = usePathname();
+  const { locale, dict } = useLocale();
   const lenis = useLenis();
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const homePath = localizedPath(locale, "/");
+  const creditsPath = localizedPath(locale, "/credits");
+  const path = stripLocalePrefix(pathname);
+
+  const links = [
+    { href: homePath, label: dict.nav.home },
+    { href: localizedPath(locale, "/#about"), label: dict.nav.about },
+    { href: localizedPath(locale, "/#contact"), label: dict.nav.contact },
+    { href: creditsPath, label: dict.nav.credits },
+  ];
 
   useEffect(() => {
     if (!open) return;
@@ -57,20 +64,20 @@ function MobileMenuPanel() {
 
   function onHomeClick(event: MouseEvent<HTMLAnchorElement>) {
     setOpen(false);
-    if (pathname !== "/") return;
+    if (!isHomePath(pathname)) return;
     event.preventDefault();
     if (lenis) {
       lenis.scrollTo(0);
     } else {
       window.scrollTo(0, 0);
     }
-    history.replaceState(null, "", "/");
+    history.replaceState(null, "", homePath);
   }
 
   return (
     <div className={open ? "mobile-menu is-open" : "mobile-menu"}>
       <div className="mobile-bar">
-        <Link href="/" className="masthead" aria-label="UNMARKED home">
+        <Link href={homePath} className="masthead" aria-label={dict.nav.homeLabel}>
           <span className="masthead-mark">
             <Image
               src="/brand/unmarked-icon-transparent.svg"
@@ -90,6 +97,7 @@ function MobileMenuPanel() {
           />
         </Link>
         <div className="mobile-bar-end">
+          <LanguageSwitcher compact />
           <SocialLinks variant="nav" className="mobile-socials" />
           <button
             ref={buttonRef}
@@ -97,7 +105,7 @@ function MobileMenuPanel() {
             className="menu-toggle"
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
             onClick={() => setOpen((value) => !value)}
           >
             <span />
@@ -113,21 +121,21 @@ function MobileMenuPanel() {
           className="menu-panel"
           role="dialog"
           aria-modal="true"
-          aria-label="Site"
+          aria-label={dict.nav.site}
         >
-          <nav aria-label="Primary">
+          <nav aria-label={dict.nav.primary}>
             <ul>
-              {LINKS.map((link) => (
+              {links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     className={
-                      (link.href === "/" && pathname === "/") ||
-                      (link.href === "/credits" && pathname === "/credits")
+                      (link.href === homePath && path === "/") ||
+                      (link.href === creditsPath && path === "/credits")
                         ? "is-active"
                         : undefined
                     }
-                    onClick={link.href === "/" ? onHomeClick : () => setOpen(false)}
+                    onClick={link.href === homePath ? onHomeClick : () => setOpen(false)}
                   >
                     {link.label}
                   </Link>
@@ -135,8 +143,12 @@ function MobileMenuPanel() {
               ))}
             </ul>
           </nav>
-          <Link href="/#contact" className="menu-cta" onClick={() => setOpen(false)}>
-            Contact
+          <Link
+            href={localizedPath(locale, "/#contact")}
+            className="menu-cta"
+            onClick={() => setOpen(false)}
+          >
+            {dict.nav.contact}
           </Link>
         </div>
       ) : null}

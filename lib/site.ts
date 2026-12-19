@@ -1,11 +1,12 @@
 export const SLOGAN = "The game, unmarked.";
 export const HANDLE = "@unmarked360";
+export const TWITTER_HANDLE = "@unmarkedfc";
 export const INSTAGRAM_URL = "https://www.instagram.com/unmarked360";
 export const FACEBOOK_URL = "https://www.facebook.com/unmarked360";
 export const TIKTOK_URL = "https://www.tiktok.com/@unmarked360";
-export const X_URL = "https://x.com/unmarked360";
-export const BUSINESS_EMAIL = "hello@unmarked.football";
-export const PRIVACY_EMAIL = "hello@unmarked.football";
+export const X_URL = "https://x.com/unmarkedfc";
+export const BUSINESS_EMAIL = "unmarked360@gmail.com";
+export const PRIVACY_EMAIL = "unmarked360@gmail.com";
 export const PHILOSOPHY =
   "UNMARKED is an independent football media platform built around a love for the game and the details that often go unnoticed. We cover everything from everyday football news to emerging talent, scouting and statistical analysis. We're just as interested in the player flying under the radar as we are in the biggest names in football. Through storytelling, data and creative visuals, we aim to bring a fresh perspective to familiar conversations and give people a reason to look a little closer at the game they already love.";
 export const ABOUT_COPY = PHILOSOPHY;
@@ -31,13 +32,14 @@ export const VISION = [
 ] as const;
 
 export const SOCIALS = [
-  { label: "Instagram", href: INSTAGRAM_URL },
-  { label: "Facebook", href: FACEBOOK_URL },
-  { label: "TikTok", href: TIKTOK_URL },
-  { label: "Twitter", href: X_URL },
+  { label: "Instagram", href: INSTAGRAM_URL, handle: HANDLE },
+  { label: "Facebook", href: FACEBOOK_URL, handle: HANDLE },
+  { label: "TikTok", href: TIKTOK_URL, handle: HANDLE },
+  { label: "Twitter", href: X_URL, handle: TWITTER_HANDLE },
 ] as const;
 
 export const COOKIE_CONSENT_KEY = "unmarked-cookie-consent";
+export const LOCALE_PREFERENCE_KEY = "unmarked-locale";
 export const COPYRIGHT =
   "© UNMARKED 2026. All rights reserved. Unmarked Display is the property of UNMARKED.";
 

@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { useLocale } from "@/components/i18n/locale-provider";
 import {
   CONSENT_ACCEPTED,
   hasAcceptedCookies,
   subscribeCookieConsent,
   writeCookieConsent,
 } from "@/lib/consent";
+import { localizedPath } from "@/lib/i18n/config";
 
 function getServerAccepted() {
   return true;
 }
 
 export function CookieBanner() {
+  const { locale, dict } = useLocale();
   const accepted = useSyncExternalStore(
     subscribeCookieConsent,
     hasAcceptedCookies,
@@ -30,11 +33,12 @@ export function CookieBanner() {
       aria-describedby="cookie-copy"
     >
       <div className="cookie-copy">
-        <p id="cookie-title">Cookies</p>
+        <p id="cookie-title">{dict.cookies.title}</p>
         <p id="cookie-copy">
-          We use cookies to remember this choice and, if you accept, to measure visits.
-          Read the <Link href="/privacy">Privacy Policy</Link> and{" "}
-          <Link href="/terms">Terms of Service</Link>.
+          {dict.cookies.copy}{" "}
+          <Link href={localizedPath(locale, "/privacy")}>{dict.cookies.privacy}</Link>{" "}
+          {dict.cookies.and}{" "}
+          <Link href={localizedPath(locale, "/terms")}>{dict.cookies.terms}</Link>.
         </p>
       </div>
       <button
@@ -42,7 +46,7 @@ export function CookieBanner() {
         className="cookie-accept"
         onClick={() => writeCookieConsent(CONSENT_ACCEPTED)}
       >
-        Accept all cookies
+        {dict.cookies.accept}
       </button>
     </div>
   );

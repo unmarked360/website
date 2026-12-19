@@ -1,14 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { VISION } from "@/lib/site";
 
-export function VisionColumns() {
-  const [active, setActive] = useState<string>(VISION[0].index);
+type VisionItem = {
+  index: string;
+  title: string;
+  copy: string;
+};
+
+export function VisionColumns({ items }: { items: readonly VisionItem[] }) {
+  const [active, setActive] = useState<string>(items[0]?.index ?? "01");
 
   return (
     <ol className="vision-list">
-      {VISION.map((item) => {
+      {items.map((item) => {
         const open = active === item.index;
         return (
           <li key={item.index}>

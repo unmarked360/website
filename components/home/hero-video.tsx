@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export function HeroVideo() {
+export function HeroVideo({ label }: { label: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -57,8 +57,8 @@ export function HeroVideo() {
       aria-hidden="true"
     >
       <source src="/media/hero.webm" type="video/webm" />
-      <source src="/media/hero.mp4" type="video/mp4" />A football match in a stadium at
-      night.
+      <source src="/media/hero.mp4" type="video/mp4" />
+      {label}
     </video>
   );
 }

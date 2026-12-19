@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { HtmlLang } from "@/components/i18n/html-lang";
+import { getRequestLocale } from "@/lib/i18n/request";
 import { getSiteUrl } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -16,9 +18,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getRequestLocale();
+
   return (
-    <html lang="en">
+    <html lang={locale}>
       <head>
         <link
           rel="preload"
@@ -27,7 +31,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="font/woff2"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <HtmlLang />
+        {children}
+      </body>
     </html>
   );
 }
